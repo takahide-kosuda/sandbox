@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理想の未来を叶えるサービス | サービス名</title>
+  <style>
+    /* --- Base Reset & Colors --- */
+    :root {
+      --primary-color: #ff3b30; /* コンバージョンを促すアクセントカラー（赤/オレンジ系） */
+      --secondary-color: #007aff; /* 信頼感を与えるメインカラー（青系） */
+      --text-color: #333333;
+      --bg-light: #f9f9f9;
+      --font-main: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--text-color);
+      line-height: 1.6;
+      background-color: #fff;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    /* --- Layout Utilities --- */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: var(--secondary-color);
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- Common Button --- */
+    .btn-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b6b, var(--primary-color));
+      color: #fff;
+      padding: 20px 40px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(255, 59, 48, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-align: center;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 59, 48, 0.4);
+    }
+
+    /* --- Header --- */
+    header {
+      padding: 20px 0;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .header-logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    /* --- Hero Section (ファーストビュー) --- */
+    .hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-catch {
+      background: var(--secondary-color);
+      color: #fff;
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero-title span {
+      color: var(--primary-color);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image img {
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      background-color: #ddd; /* ダミー画像用プレースホルダー */
+    }
+
+    /* --- Features Section (特徴・強み) --- */
+    .features {
+      background-color: #fff;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: var(--bg-light);
+      padding: 40px 30px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #eee;
+    }
+
+    .feature-num {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 15px;
+    }
+
+    /* --- Voice Section (お客様の声) --- */
+    .voice {
+      background-color: var(--bg-light);
+    }
+
+    .voice-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .voice-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      display: flex;
+      gap: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .voice-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #ccc;
+      flex-shrink: 0;
+    }
+
+    .voice-name {
+      font-weight: bold;
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* --- FAQ Section (よくある質問) --- */
+    .faq {
+      background-color: #fff;
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 20px;
+    }
+
+    .faq-q {
+      font-weight: bold;
+      font-size: 1.1rem;
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .faq-q::before {
+      content: 'Q';
+      position: absolute;
+      left: 0;
+      color: var(--secondary-color);
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .faq-a {
+      position: relative;
+      padding-left: 30px;
+      color: #555;
+    }
+
+    .faq-a::before {
+      content: 'A';
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    /* --- CTA Section (クロージング) --- */
+    .cta-section {
+      background: linear-gradient(135deg, #0056b3 0%, #007aff 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .cta-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #222;
+      color: #fff;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* --- Responsive (スマートフォン対応) --- */
+    @media (max-width: 768px) {
+      .section { padding: 60px 0; }
+      .hero { padding: 60px 0; text-align: center; }
+      .hero-flex { flex-direction: column; }
+      .hero-title { font-size: 2rem; }
+      .grid-3 { grid-template-columns: 1fr; gap: 20px; }
+      .voice-card { flex-direction: column; align-items: center; text-align: center; }
+      .btn-cta { width: 100%; font-size: 1.25rem; padding: 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-logo">ServiceLogo</div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-flex">
+        <div class="hero-content">
+          <span class="hero-catch">顧客満足度98.2%の革新プラン</span>
+          <h1 class="hero-title">もう〇〇で悩まない。<br>あなたのビジネスを加速させる<span>最強のツール</span></h1>
+          <p class="hero-desc">導入からわずか1ヶ月で効果を実感。無駄なコストを徹底的に削減し、本来のコア業務に集中できる環境を提供します。</p>
+          <a href="#cta" class="btn-cta">今すぐ無料で試してみる</a>
+        </div>
+        <div class="hero-image">
+          <!-- 実際はここにメインビジュアルの画像を配置します -->
+          <img src="https://via.placeholder.com/500x350/007aff/ffffff?text=Main+Visual" alt="主要イメージグラフィック">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="section features">
+    <div class="container">
+      <h2 class="section-title">選ばれる3つの理由</h2>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>圧倒的なスピード感</h3>
+          <p>お申し込み後、最短当日からご利用可能。即座に現状の課題をクリアにします。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02</div>
+          <h3>誰でも使える直感操作</h3>
+          <p>マニュアル不要で、ITツールに不慣れなスタッフでも直感的に操作が可能です。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>安心の24時間サポート</h3>
+          <p>専任のコンシェルジュチームが、導入後も運用の定着まで徹底的に並走します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE SECTION -->
+  <section class="section voice">
+    <div class="container">
+      <h2 class="section-title">導入企業様・お客様の声</h2>
+      <div class="voice-flex">
+        <div class="voice-card">
+          <div class="voice-img">
+            <img src="https://via.placeholder.com/80/888888/ffffff?text=User" alt="ユーザーアイコン" style="border-radius: 50%;">
+          </div>
+          <div>
+            <h3>「作業時間が半分になり、売上が前年比150%になりました」</h3>
+            <p>これまで手作業で行っていたデータ集計が一瞬で終わるようになり、マーケティングの戦略策定に時間を充てられるようになりました。もっと早く導入すればよかったです。</p>
+            <div class="voice-name">ITベンチャー企業 経営者 A様（30代）</div>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-img">
+            <img src="https://via.placeholder.com/80/888888/ffffff?text=User" alt="ユーザーアイコン" style="border-radius: 50%;">
+          </div>
+          <div>
+            <h3>「サポートが手厚く、迷わず運用に乗せられました」</h3>
+            <p>この手のシステムは途中で挫折しがちですが、専任スタッフの方がこちらの業務フローに合わせて設定をサポートしてくれたため、非常にスムーズに浸透しました。</p>
+            <div class="voice-name">製造業 総務人事部 B様（40代）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section faq">
+    <div class="container">
+      <h2 class="section-title">よくある質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">初期費用はかかりますか？</div>
+          <div class="faq-a">いいえ、初期費用は一切かかりません。月額の基本料金のみで全機能をご利用いただけます。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">解約の縛りや違約金はありますか？</div>
+          <div class="faq-a">最低利用期間などの縛りはございません。マイページからいつでも即時に解約手続きが可能です。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">個人事業主でも契約可能ですか？</div>
+          <div class="faq-a">はい、もちろん可能です。多くのフリーランスや個人事業主の方にもご活用いただいております。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <h2>まずは14日間の無料トライアルから</h2>
+      <p>すべての機能をご制限なくお試しいただけます。クレジットカード情報の登録も不要です。</p>
+      <a href="#" class="btn-cta">今すぐ無料で試してみる</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ServiceName Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
